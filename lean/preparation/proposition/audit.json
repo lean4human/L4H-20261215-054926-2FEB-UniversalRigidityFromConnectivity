@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest order forces a complete graph under the connectivity assumption, so every distance is already constrained.",
+      "clause": "alfakihplacement",
+      "conclusion": "The single real realization is in general position and is universally rigid for all larger ambient dimensions.",
+      "definitions": "Connectivity excludes separators of at most d vertices and determined in a dimension compares all squared pair distances.",
+      "dependencies": "Alfakih derives existence of a universally rigid general-position realization from the vertex connectivity.",
+      "hypotheses": "The graph must be at least d plus two in order and have vertex connectivity at least d plus one.",
+      "nonvacuity": "A full clique in the smallest order is an eligible graph and admits general-position positions on the moment curve.",
+      "quantifiers": "The dimension is fixed within an instance, then there is one general-position placement controlling all comparison dimensions D at least d.",
+      "scope_and_credit": "Dubin and Peled restate Alfakih's result as Theorem 2.2 and cite the original bar framework paper.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "87afea70b2d698b004a067f3e6567fd7dfc75d9d949dc34f41856902d3e107b2",
+  "repository": "lean4human/L4H-20261215-054926-2FEB-UniversalRigidityFromConnectivity",
+  "reviewer_operation": "site-review-F85F4mISrnsV1jjEK6I2YurBR3kG7e6NWNxB_cvCHIw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The dimension is fixed within an instance, then there is one general-position placement controlling all comparison dimensions D at least d. The single real realization is in general position and is universally rigid for all larger ambient dimensions. Alfakih derives existence of a universally rigid general-position realization from the vertex connectivity. Dubin and Peled restate Alfakih's result as Theorem 2.2 and cite the original bar framework paper.",
+  "source_digest": "53e609f6ef6d5b0af5c4ffb62c201c5cdff53dff2354c562256769050f2cecfe",
+  "target_id": "proposition"
+}
