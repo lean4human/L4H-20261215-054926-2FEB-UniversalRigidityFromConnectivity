@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Theorem 2.2 (Alfakih [2]). Every (d + 1)-connected graph on at least d + 2 vertices\nadmits a general-position realization in Rd that is universally rigid.",
+      "id": "alfakihplacement",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d n : ℕ, 1 ≤ d → d+2 ≤ n → ∀ G : SimpleGraph (Fin n),\n    highConnectivity G d →\n    ∃ p : Fin n → Fin d → ℝ, inGeneralPosition p ∧ ∀ D ≥ d, determinedIn G p D",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-69dbfc4dbd935f8b1466d0959a6c11241a840c20",
+  "reading": {
+    "en": {
+      "contribution": "The existence claim controls competing placements in arbitrarily high dimensions.",
+      "credit": "Credited to Abdo Y. Alfakih in Section 2 of Dubin and Peled.",
+      "motivation": "The existence claim controls competing placements in arbitrarily high dimensions.",
+      "statement": "There is a placement in $\\mathbb R^d$ with every set of at most $d+1$ vertices affinely independent such that in any $\\mathbb R^D$ with $D\\ge d$, every placement with the same edge lengths preserves all pairwise distances.",
+      "title": "Universal rigidity from vertex connectivity"
+    },
+    "zh": {
+      "contribution": "同一个实现能对所有更高维度的竞争实现确定全部距离。",
+      "credit": "Dubin 和 Peled 在第二节将此定理归于 Abdo Y. Alfakih。",
+      "motivation": "同一个实现能对所有更高维度的竞争实现确定全部距离。",
+      "statement": "存在 $\\mathbb R^d$ 中的实现，使至多 $d+1$ 个顶点的任意子集均仿射无关，并且在任意 $D\\ge d$ 的 $\\mathbb R^D$ 中，所有边长相同的实现都保持每对顶点的距离。",
+      "title": "顶点连通性保证存在普遍刚性实现"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-054926-2FEB-UniversalRigidityFromConnectivity",
+  "review_scope": {
+    "boundary_cases": "At the minimum order the connectivity hypothesis forces the complete graph.",
+    "correspondence": {
+      "conclusion": "There is a placement in $\\mathbb R^d$ with every set of at most $d+1$ vertices affinely independent such that in any $\\mathbb R^D$ with $D\\ge d$, every placement with the same edge lengths preserves all pairwise distances.",
+      "correspondence": "One existential placement precedes the universal dimension and competing placement quantifiers.",
+      "definitions": "Fix $d\\ge1$. A simple graph on $n\\ge d+2$ vertices remains connected after any deletion of at most $d$ vertices.",
+      "hypotheses": "Fix $d\\ge1$. A simple graph on $n\\ge d+2$ vertices remains connected after any deletion of at most $d$ vertices.",
+      "reviewer": "site-review-F85F4mISrnsV1jjEK6I2YurBR3kG7e6NWNxB_cvCHIw",
+      "scope": "p. 5, Theorem 2.2",
+      "source_statement": "Theorem 2.2 (Alfakih [2]). Every (d + 1)-connected graph on at least d + 2 vertices\nadmits a general-position realization in Rd that is universally rigid."
+    },
+    "dependencies": "Finite cuts, affine independence, squared distances and the rigidity matrix.",
+    "domains": "Finite simple graphs and positive dimensional real coordinate spaces.",
+    "nonvacuity": "Complete graphs on sufficiently many vertices satisfy the graph assumptions.",
+    "preparer": "site-publication-69dbfc4dbd935f8b1466d0959a6c11241a840c20",
+    "reviewer": "site-review-F85F4mISrnsV1jjEK6I2YurBR3kG7e6NWNxB_cvCHIw",
+    "source_sha256": "53e609f6ef6d5b0af5c4ffb62c201c5cdff53dff2354c562256769050f2cecfe",
+    "target_digest": "6c8dce8001c13293008417fd6190e21cc0cbde0d7682a167a808d98d0cab9121"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Abdo Y. Alfakih"
+    ],
+    "locator": "p. 5, Theorem 2.2",
+    "path": "README.md",
+    "prior_credit": "Credited to Abdo Y. Alfakih in Section 2 of Dubin and Peled.",
+    "revision": "69dbfc4dbd935f8b1466d0959a6c11241a840c20",
+    "sha256": "53e609f6ef6d5b0af5c4ffb62c201c5cdff53dff2354c562256769050f2cecfe"
+  },
+  "source_digest": "53e609f6ef6d5b0af5c4ffb62c201c5cdff53dff2354c562256769050f2cecfe",
+  "sources": {
+    "README.md": {
+      "sha256": "53e609f6ef6d5b0af5c4ffb62c201c5cdff53dff2354c562256769050f2cecfe"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef rigidityMatrix {n d : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Fin d → ℝ) :\n    Matrix {e : Fin n × Fin n // e.1 < e.2 ∧ G.Adj e.1 e.2} (Fin n × Fin d) ℝ :=\n  fun e z =>\n    if z.1 = e.val.1 then p e.val.1 z.2 - p e.val.2 z.2\n    else if z.1 = e.val.2 then p e.val.2 z.2 - p e.val.1 z.2\n    else 0\n\ndef rankRigid {n d : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Fin d → ℝ) : Prop :=\n  (rigidityMatrix G p).rank = d * n - Nat.choose (d + 1) 2\n\ndef completesClique {n : ℕ} (d : ℕ) (G H : SimpleGraph (Fin n)) : Prop :=\n  ∃ x y, x ≠ y ∧ ¬ G.Adj x y ∧\n    (∀ v w, H.Adj v w ↔ G.Adj v w ∨ (v = x ∧ w = y) ∨ (v = y ∧ w = x)) ∧\n    ∃ S : Finset (Fin n), S.card = d + 2 ∧ x ∈ S ∧ y ∈ S ∧\n      ∀ v ∈ S, ∀ w ∈ S, v ≠ w → H.Adj v w\n\ndef genericPlacement {n d : ℕ} (p : Fin n → Fin d → ℝ) :=\n  AlgebraicIndependent ℚ (fun z : Fin n × Fin d => p z.1 z.2)\n\ndef inGeneralPosition {n d : ℕ} (p : Fin n → Fin d → ℝ) :=\n  ∀ S : Finset (Fin n), S.card ≤ d + 1 → AffineIndependent ℝ (fun i : ↥S => p i.val)\n\ndef squaredLength {n d : ℕ} (p : Fin n → Fin d → ℝ) (u v : Fin n) :=\n  ∑ i, (p u i - p v i)^2\n\ndef determinedIn {n d : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Fin d → ℝ) (D : ℕ) :=\n  ∀ q : Fin n → Fin D → ℝ,\n    (∀ u v, G.Adj u v → squaredLength p u v = squaredLength q u v) →\n    ∀ u v, squaredLength p u v = squaredLength q u v\n\ndef genericallyGlobal {n : ℕ} (G : SimpleGraph (Fin n)) (d : ℕ) :=\n  ∀ p : Fin n → Fin d → ℝ, genericPlacement p → determinedIn G p d\n\ndef highConnectivity {n : ℕ} (G : SimpleGraph (Fin n)) (d : ℕ) :=\n  ∀ S A B : Finset (Fin n), S.card ≤ d → A.Nonempty → B.Nonempty →\n    Disjoint A B → A ∪ B = Finset.univ \\ S →\n    ∃ u ∈ A, ∃ v ∈ B, G.Adj u v\n\ndef wishpool_target_prop : Prop :=\n  ∀ d n : ℕ, 1 ≤ d → d+2 ≤ n → ∀ G : SimpleGraph (Fin n),\n    highConnectivity G d →\n    ∃ p : Fin n → Fin d → ℝ, inGeneralPosition p ∧ ∀ D ≥ d, determinedIn G p D",
+    "state": "preparing",
+    "target_digest": "6c8dce8001c13293008417fd6190e21cc0cbde0d7682a167a808d98d0cab9121"
+  },
+  "target_id": "proposition"
+}
