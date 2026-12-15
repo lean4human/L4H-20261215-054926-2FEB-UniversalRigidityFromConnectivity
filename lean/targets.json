@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-054926-2FEB-UniversalRigidityFromConnectivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "6c8dce8001c13293008417fd6190e21cc0cbde0d7682a167a808d98d0cab9121",
+      "source": {
+        "revision": "69dbfc4dbd935f8b1466d0959a6c11241a840c20",
+        "path": "README.md",
+        "sha256": "53e609f6ef6d5b0af5c4ffb62c201c5cdff53dff2354c562256769050f2cecfe",
+        "authors": [
+          "Abdo Y. Alfakih"
+        ],
+        "locator": "p. 5, Theorem 2.2",
+        "prior_credit": "Credited to Abdo Y. Alfakih in Section 2 of Dubin and Peled."
+      },
+      "reading": {
+        "en": {
+          "statement": "There is a placement in $\\mathbb R^d$ with every set of at most $d+1$ vertices affinely independent such that in any $\\mathbb R^D$ with $D\\ge d$, every placement with the same edge lengths preserves all pairwise distances.",
+          "title": "Universal rigidity from vertex connectivity",
+          "value": "The existence claim controls competing placements in arbitrarily high dimensions."
+        },
+        "zh": {
+          "statement": "存在 $\\mathbb R^d$ 中的实现，使至多 $d+1$ 个顶点的任意子集均仿射无关，并且在任意 $D\\ge d$ 的 $\\mathbb R^D$ 中，所有边长相同的实现都保持每对顶点的距离。",
+          "title": "顶点连通性保证存在普遍刚性实现",
+          "value": "同一个实现能对所有更高维度的竞争实现确定全部距离。"
+        }
+      }
+    }
+  }
 }
